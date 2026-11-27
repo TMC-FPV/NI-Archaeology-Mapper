@@ -26,7 +26,7 @@ jobs:
 
       - name: Build Windows application
         run: |
-          pyinstaller --noconfirm --clean --windowed --name NI-Archaeology-Mapper --collect-all folium --collect-all branca --collect-all xyzservices --collect-all PySide6.QtWebEngineWidgets main.py
+          pyinstaller --noconfirm --clean --windowed --name NI-Archaeology-Mapper --collect-all folium --collect-all branca --collect-all xyzservices --collect-all requests --collect-all PySide6.QtWebEngineWidgets main.py
 
       - name: Package application
         run: |
