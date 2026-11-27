@@ -2,4 +2,5 @@
 PySide6
 PySide6-WebEngine
 folium
+requests
 pyinstaller
