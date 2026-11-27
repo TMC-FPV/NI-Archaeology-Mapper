@@ -4,7 +4,8 @@ name: Build NI Archaeology Mapper
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -23,10 +24,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pyinstaller
 
       - name: Build Windows application
         run: |
-          pyinstaller --noconfirm --clean --windowed --name NI-Archaeology-Mapper --collect-all folium --collect-all branca --collect-all xyzservices --collect-all requests --collect-all PySide6.QtWebEngineWidgets main.py
+          pyinstaller --noconfirm --clean --windowed --name NI-Archaeology-Mapper --collect-all folium --collect-all branca --collect-all xyzservices --collect-all PySide6 --collect-all requests main.py
 
       - name: Package application
         run: |
